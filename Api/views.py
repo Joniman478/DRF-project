@@ -92,5 +92,12 @@ class Employees(mixins.ListModelMixin, mixins.CreateModelMixin, generics.Generic
     def post(self, request):
         return self.create(request)
 
-class EmployeeDetailPage(mixins.ListModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin):
-    pass
+class EmployeeDetailPage(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+    def get(self, request, pk):
+        return self.retrieve(request, pk)
+
+    def put(self, request, pk):
+        pass
